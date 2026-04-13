@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Mono:400,400italic,700,700italic&subset=latin,greek,cyrillic" rel="stylesheet" type="text/css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <title>Treasure Island</title>
+  <style>
+    body {
+      background: #141414;
+    }
+
+    button {
+      font-size: 30px;
+    }
+
+    .content {
+      white-space: pre;
+    }
+
+    .terminal {
+      font-family: "IBM Plex Mono", monospace;
+      color: rgb(187, 187, 187);
+      font-size: 30px;
+      font-weight: 100;
+    }
+
+    .terminal-input {
+      background: rgba(0, 0, 0, 0);
+      font-family: monospace;
+      color: transparent;
+      font-size: 30px;
+      outline: none;
+      border: none;
+      -webkit-text-fill-color: rgb(187, 187, 187);
+    }
+.
+    .terminal-purple {
+      color: #5050f2;
+    }
+
+    .console-line {
+      color: rgb(0, 178, 0);
+    }
+
+    .login-line {
+      color: #fff;
+    }
+
+    .console-carrot {
+      vertical-align: middle;
+      background: #fff;
+      height: 32px;
+      width: 17px;
+      margin-left: -7px;
+      display: inline-block;
+      animation: blink 1s step-start 0s infinite;
+    }
+
+    ::selection {
+      background-color: #fff;
+      color: #000;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal" id="Terminal">
+    <div class="console-line">Click <button id="run-button">Run</button> to run the final project you will build.</div>
+    <div class="content" id="Content"></div>
+  </div>
+
+  <script>
+    var CurrentId = undefined;
+    var inputValues = [];
+    const inputPrompts = [
+      `You've come to a lake. There is an island in the middle of the lake.
+  Type "wait" to wait for a boat. Type "swim" to swim across.`,
+      `You arrive at the island unharmed. There is a house with 3 doors.
+  One red, one yellow and one blue. Which colour do you choose?`,
+    ];
+
+    $(document).ready(function () {
+      $("#run-button").click(function () {
+        inputValues = [];
+        $("#Content").empty();
+        NewLine(
+          `
+*******************************************************************************
+          |                   |                  |                     |
+ _________|________________.=""_;=.______________|_____________________|_______
+|                   |  ,-"_,=""     \`"=.|                  |
+|___________________|__"=._o\`"-._        \`"=.______________|___________________
+          |                \`"=._o\`"=._      _\`"=._                     |
+ _________|_____________________:=._o "=._."_.-="'"=.__________________|_______
+|                   |    __.--" , ; \`"=._o." ,-"""-._ ".   |
+|___________________|_._"  ,. .\` \` \`\` ,  \`"-._"-._   ". '__|___________________
+          |           |o\`"=._\` , "\` \`; .". ,  "-._"-._; ;              |
+ _________|___________| ;\`-.o\`"=._; ." \` \`\`."\\' . "-._ /_______________|_______
+|                   | |o;    \`"-.o\`"=._\`\`  '\` " ,__.--o;   |
+|___________________|_| ;     (#) \`-.o \`"=.\`_.--"_o.-; ;___|___________________
+____/______/______/___|o;._    "      \`".o|o_.--"    ;o;____/______/______/____
+/______/______/______/_"=._o--._        ; | ;        ; ;/______/______/______/_
+____/______/______/______/__"=._o--._   ;o|o;     _._;o;____/______/______/____
+/______/______/______/______/____"=._o._; | ;_.--"o.--"_/______/______/______/_
+____/______/______/______/______/_____"=.o|o_.--""___/______/______/______/____
+/______/______/______/______/______/______/______/______/______/______/_____ /
+*******************************************************************************
+Welcome to Treasure Island.
+Your mission is to find the treasure.
+`,
+          false
+        );
+        NewLine(
+          `You're at a cross road. Where do you want to go?
+      Type "left" or "right"`,
+          true
+        );
+      });
+    });
+
+    $(document).on("keydown", function (e) {
+      var x = event.which || event.keyCode;
+      if (x === 13) {
+        var consoleLine = $("#" + CurrentId + " input").val();
+        inputValues.push({ id: CurrentId, val: consoleLine });
+
+        if (inputValues[0].val.toLowerCase() == "left" && inputValues.length == 1) {
+          NewLine(inputPrompts[0], true);
+          return;
+        }
+        if (inputValues[0].val.toLowerCase() == "right" && inputValues.length == 1) {
+          NewLine("You fell into a hole. Game Over.", false);
+          return;
+        }
+        if (inputValues[1].val.toLowerCase() == "wait" && inputValues.length == 2) {
+          NewLine(inputPrompts[1], true);
+          return;
+        }
+        if (inputValues[1].val.toLowerCase() == "swim" && inputValues.length == 2) {
+          NewLine("You get attacked by an angry trout. Game Over.", false);
+          return;
+        }
+        if (inputValues[2].val.toLowerCase() == "red" && inputValues.length == 3) {
+          NewLine("It's a room full of fire. Game Over.", false);
+          return;
+        }
+        if (inputValues[2].val.toLowerCase() == "yellow" && inputValues.length == 3) {
+          NewLine("You found the treasure! You Win!", false);
+          return;
+        }
+        if (inputValues[2].val.toLowerCase() == "blue" && inputValues.length == 3) {
+          NewLine("You enter a room of beasts. Game Over.", false);
+          return;
+        }
+      }
+    });
+
+    $(document).on("keydown", function (e) {
+      var x = event.which || event.keyCode;
+      var line = $("#" + CurrentId + " input");
+      var length = line.val().length;
+      if (x != 8) {
+        line.attr("size", 1 + length);
+      } else {
+        line.attr("size", length * 0.95);
+      }
+      if (length === 0) {
+        $("#" + CurrentId + " input").attr("size", "1");
+      }
+    });
+
+    $(document).on("click", function (e) {
+      $("#" + CurrentId + " input").focus();
+    });
+
+    function NewLine(text, isPrompt) {
+      $(".console-carrot").remove();
+      if (CurrentId !== undefined) {
+        $("#" + CurrentId + " input").prop("disabled", true);
+      }
+      CurrentId = "consoleInput-" + GenerateId();
+
+      if (isPrompt) {
+        $("#Content").append("<div>" + text + "</div>");
+        $("#Content").append(
+          '<div id="' + CurrentId + '">' +
+          '<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" class="terminal-input" />' +
+          '<div class="console-carrot"></div></div>'
+        );
+        $("#" + CurrentId + " input").focus();
+        $("#" + CurrentId + " input").attr("size", "1");
+      } else {
+        $("#Content").append('<div id="' + CurrentId + '">' + text + "</div>");
+      }
+      document.getElementById(CurrentId).scrollIntoView();
+    }
+
+    function GenerateId() {
+      return Math.random().toString(16).slice(2);
+    }
+  </script>
+</body>
+</html>
